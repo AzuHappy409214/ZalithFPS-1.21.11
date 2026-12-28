@@ -72,6 +72,7 @@ fun findBestRAMAllocation(context: Context): Int {
         deviceRam < 3064 -> 936
         deviceRam < 4096 -> 1144
         deviceRam < 6144 -> 1536
-        else -> 2048 //Default RAM allocation for 64 bits
+        deviceRam < 7168 -> 2048
+        else -> 2816 //Default FPS-tuned RAM allocation for 8GB RAM (e.g. Samsung Galaxy A15 5G)
     }
 }
