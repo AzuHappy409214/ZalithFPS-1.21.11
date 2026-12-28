@@ -120,7 +120,17 @@ private class AddonsViewModel(
     fun reloadFabric() = launchAddonReload(
         { currentAddon.fabricState = it },
         { FabricVersions.fetchFabricLoaderList(gameVersion) },
-        { addonList.fabricList = it }
+        {
+            addonList.fabricList = it
+            // Auto-select latest Fabric Loader (locked Fabric 1.21.11 build)
+            if (currentAddon.fabricVersion.value == null) {
+                currentAddon.fabricVersion.value = it?.firstOrNull()
+                if (currentAddon.fabricVersion.value != null) {
+                    currentAddon.fabricAPIVersion.value = addonList.fabricAPIList?.firstOrNull()
+                    refreshIcon()
+                }
+            }
+        }
     )
 
     fun reloadFabricAPI() = launchAddonReload(
@@ -185,22 +195,10 @@ private class AddonsViewModel(
     }
 
     init {
-        reloadOptiFine()
-        reloadForge()
-        if (loaderSupports.isNeoForgeSupports) {
-            reloadNeoForge()
-        }
+        // Locked to Fabric-only build for 1.21.11 FPS profile
         if (loaderSupports.isFabricSupports) {
             reloadFabric()
             reloadFabricAPI()
-        }
-        if (loaderSupports.isLegacyFabricSupports) {
-            reloadLegacyFabric()
-            reloadLegacyFabricAPI()
-        }
-        if (loaderSupports.isQuiltSupports) {
-            reloadQuilt()
-            reloadQuiltAPI()
         }
     }
 
@@ -289,35 +287,6 @@ fun DownloadGameWithAddonScreen(
             ) {
                 Spacer(Modifier)
 
-                AnimatedItem { ctx ->
-                    OptiFineList(
-                        modifier = Modifier.animated(ctx),
-                        currentAddon = viewModel.currentAddon,
-                        onValueChanged = { viewModel.refreshIcon() },
-                        addonList = viewModel.addonList
-                    ) { viewModel.reloadOptiFine() }
-                }
-
-                AnimatedItem { ctx ->
-                    ForgeList(
-                        modifier = Modifier.animated(ctx),
-                        currentAddon = viewModel.currentAddon,
-                        onValueChanged = { viewModel.refreshIcon() },
-                        addonList = viewModel.addonList
-                    ) { viewModel.reloadForge() }
-                }
-
-                if (loaderSupports.isNeoForgeSupports) {
-                    AnimatedItem { ctx ->
-                        NeoForgeList(
-                            modifier = Modifier.animated(ctx),
-                            currentAddon = viewModel.currentAddon,
-                            onValueChanged = { viewModel.refreshIcon() },
-                            addonList = viewModel.addonList
-                        ) { viewModel.reloadNeoForge() }
-                    }
-                }
-
                 if (loaderSupports.isFabricSupports) {
                     AnimatedItem { ctx ->
                         Column(
@@ -368,112 +337,6 @@ fun DownloadGameWithAddonScreen(
                             onValueChanged = { viewModel.refreshIcon() },
                             addonList = viewModel.addonList
                         ) { viewModel.reloadFabricAPI() }
-                    }
-                }
-
-                if (loaderSupports.isLegacyFabricSupports) {
-                    AnimatedItem { ctx ->
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .animated(ctx),
-                        ) {
-                            val isFabricAPIWarning =
-                                viewModel.currentAddon.legacyFabricVersion.value != null &&
-                                        viewModel.currentAddon.legacyFabricAPIState == AddonState.None &&
-                                        !viewModel.addonList.legacyFabricAPIList.isNullOrEmpty() &&
-                                        viewModel.currentAddon.legacyFabricAPIVersion.value == null
-
-                            AnimatedVisibility(
-                                visible = isFabricAPIWarning
-                            ) {
-                                AddonWarningItem(
-                                    modifier = Modifier.padding(bottom = 12.dp),
-                                    text = stringResource(
-                                        R.string.download_game_addon_warning_api,
-                                        ModLoader.LEGACY_FABRIC_API.displayName
-                                    )
-                                )
-                            }
-
-                            LegacyFabricList(
-                                modifier = Modifier.fillMaxWidth(),
-                                currentAddon = viewModel.currentAddon,
-                                onValueChanged = { version ->
-                                    viewModel.refreshIcon()
-                                    //如果用户手动选择了 Legacy Fabric
-                                    if (version != null) {
-                                        //这里将会自动选择最新的 Legacy Fabric API
-                                        val lastAPIVersion =
-                                            viewModel.addonList.legacyFabricAPIList?.firstOrNull()
-                                        viewModel.currentAddon.legacyFabricAPIVersion.value = lastAPIVersion
-                                    }
-                                },
-                                addonList = viewModel.addonList
-                            ) { viewModel.reloadLegacyFabric() }
-                        }
-                    }
-
-                    AnimatedItem { ctx ->
-                        LegacyFabricAPIList(
-                            modifier = Modifier.animated(ctx),
-                            currentAddon = viewModel.currentAddon,
-                            onValueChanged = { viewModel.refreshIcon() },
-                            addonList = viewModel.addonList
-                        ) { viewModel.reloadLegacyFabricAPI() }
-                    }
-                }
-
-                if (loaderSupports.isQuiltSupports) {
-                    AnimatedItem { ctx ->
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .animated(ctx),
-                        ) {
-                            val isQuiltAPIWarning =
-                                viewModel.currentAddon.quiltVersion.value != null &&
-                                        viewModel.currentAddon.quiltAPIState == AddonState.None &&
-                                        !viewModel.addonList.quiltAPIList.isNullOrEmpty() &&
-                                        viewModel.currentAddon.quiltAPIVersion.value == null
-
-                            AnimatedVisibility(
-                                visible = isQuiltAPIWarning
-                            ) {
-                                AddonWarningItem(
-                                    modifier = Modifier.padding(bottom = 12.dp),
-                                    text = stringResource(
-                                        R.string.download_game_addon_warning_api,
-                                        ModLoader.QUILT_API.displayName
-                                    )
-                                )
-                            }
-
-                            QuiltList(
-                                modifier = Modifier.fillMaxWidth(),
-                                currentAddon = viewModel.currentAddon,
-                                onValueChanged = { version ->
-                                    viewModel.refreshIcon()
-                                    //如果用户手动选择了 Quilt
-                                    if (version != null) {
-                                        //这里将会自动选择最新的 Quilted Fabric API
-                                        val lastAPIVersion =
-                                            viewModel.addonList.quiltAPIList?.firstOrNull()
-                                        viewModel.currentAddon.quiltAPIVersion.value = lastAPIVersion
-                                    }
-                                },
-                                addonList = viewModel.addonList
-                            ) { viewModel.reloadQuilt() }
-                        }
-                    }
-
-                    AnimatedItem { ctx ->
-                        QuiltAPIList(
-                            modifier = Modifier.animated(ctx),
-                            currentAddon = viewModel.currentAddon,
-                            onValueChanged = { viewModel.refreshIcon() },
-                            addonList = viewModel.addonList
-                        ) { viewModel.reloadQuiltAPI() }
                     }
                 }
 
