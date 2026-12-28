@@ -332,22 +332,15 @@ private fun SelectGameVersionContent(
     }
 }
 
+private const val LOCKED_GAME_VERSION = "1.21.11"
+
 /**
- * 简易过滤器，过滤特定类型的版本
+ * 简易过滤器，过滤特定类型的版本（已锁定为 Fabric 1.21.11）
  */
 private fun List<MinecraftVersion>.filterVersions(
     versionFilter: VersionFilter
 ) = this.filter { version ->
-    version.isType(
-        release = versionFilter.release,
-        snapshot = versionFilter.snapshot,
-        aprilFools = versionFilter.aprilFools,
-        old = versionFilter.old
-    )
-}.filter { version ->
-    //Fix：单独过滤版本名称
-    val versionId = versionFilter.id
-    versionId.isEmptyOrBlank() || version.version.id.contains(versionId)
+    version.version.id == LOCKED_GAME_VERSION
 }
 
 @Composable
