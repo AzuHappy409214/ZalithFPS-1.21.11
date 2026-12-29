@@ -377,7 +377,7 @@ private suspend fun runProcessors(
             logId = FORGE_LIKE_INSTALL_ID,
             jvmArgs = jvmArgs,
             prefixArgs = { null },
-            jre = Jre.JRE_8,
+            jre = Jre.JRE_21,
             userHome = tempGameDir.absolutePath.trimEnd('\\'),
             postSummary = "$loaderName $taskStr ($step/${commandList.size})",
             postProgress = NoticeProgress(commandList.size, step),

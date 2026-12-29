@@ -50,12 +50,7 @@ object Renderers {
 
         addRenderers(
             MobileGluesRenderer,
-            NGGL4ESRenderer,
-            GL4ESRenderer,
-            KopperZinkRenderer,
-            VirGLRenderer,
-            FreedrenoRenderer,
-            PanfrostRenderer
+            KopperZinkRenderer
         )
     }
 

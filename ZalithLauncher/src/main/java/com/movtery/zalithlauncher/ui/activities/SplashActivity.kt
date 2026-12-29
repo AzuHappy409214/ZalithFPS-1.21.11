@@ -309,8 +309,8 @@ class SplashActivity : BaseAppCompatActivity() {
             jobs.joinAll()
             if (areAllTasksFinished()) {
                 GameSettings.javaRuntime.apply {
-                    //检查并设置默认的Java环境
-                    if (getValue().isEmpty()) save(Jre.JRE_8.jreName)
+                    // Default to Java 21 for Minecraft 1.21.11
+                    if (getValue().isEmpty()) save(Jre.JRE_21.jreName)
                 }
                 finishSplash()
             }

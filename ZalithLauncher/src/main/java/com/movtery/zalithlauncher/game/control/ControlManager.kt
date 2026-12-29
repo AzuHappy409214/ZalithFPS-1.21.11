@@ -76,13 +76,7 @@ object ControlManager {
      */
     fun checkDefaultAndRefresh(context: Context) {
         scope.launch(Dispatchers.IO) {
-            val files = (PathManager.DIR_CONTROL_LAYOUTS.listFiles() ?: emptyArray())
-                .filter { file ->
-                    file.isFile && file.exists() && file.extension.equals("json", true)
-                }
-            if (files.isEmpty()) {
-                unpackDefaultControl(context)
-            }
+            unpackDefaultControl(context)
             refresh()
         }
     }
@@ -148,16 +142,22 @@ object ControlManager {
     }
 
     /**
-     * 解压默认控制布局
+     * Unpack both built-in layouts: Zalith 2 (Joystick) and PojavLauncher (Classic D-Pad)
      */
     private suspend fun unpackDefaultControl(
         context: Context
     ) = withContext(Dispatchers.IO) {
         try {
-            val file = getNewRandomFile()
-            context.copyAssetFile(fileName = "default_layout.json", output = file, overwrite = false)
+            val zalith2File = File(PathManager.DIR_CONTROL_LAYOUTS, "zalith2_default.json")
+            if (!zalith2File.exists()) {
+                context.copyAssetFile(fileName = "default_layout.json", output = zalith2File, overwrite = false)
+            }
+            val pojavFile = File(PathManager.DIR_CONTROL_LAYOUTS, "pojav_classic.json")
+            if (!pojavFile.exists()) {
+                context.copyAssetFile(fileName = "pojav_default_layout.json", output = pojavFile, overwrite = false)
+            }
         } catch (e: Exception) {
-            Logger.warning(TAG, "Failed to unpack default control layout", e)
+            Logger.warning(TAG, "Failed to unpack default control layouts", e)
         }
     }
 

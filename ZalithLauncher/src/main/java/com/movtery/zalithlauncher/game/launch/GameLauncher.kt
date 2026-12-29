@@ -363,8 +363,8 @@ class GameLauncher(
         var runtime = versionRuntime.ifEmpty { GameSettings.javaRuntime.getValue() }
 
         if (!RuntimesManager.isRuntimeExists(runtime)) {
-            // 全局或版本设置中的环境不存在、已损坏时，回退到内置 Internal-8，并沿用下面的自动选择逻辑
-            runtime = Jre.JRE_8.jreName
+            // Fallback to bundled Java 21 runtime (Vanguards 1.21.11 lightweight build)
+            runtime = Jre.JRE_21.jreName
         } else if (versionRuntime.isNotEmpty()) {
             return runtime
         }

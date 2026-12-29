@@ -126,7 +126,7 @@ fun getOptiFineInstallTask(
                                     tempInstallerJar.absolutePath + " " +
                                     patchedLibFile.absolutePath,
                             prefixArgs = { null },
-                            jre = Jre.JRE_8,
+                            jre = Jre.JRE_21,
                             userHome = tempGameDir.absolutePath.trimEnd('\\'),
                             logOutput = output
                         )

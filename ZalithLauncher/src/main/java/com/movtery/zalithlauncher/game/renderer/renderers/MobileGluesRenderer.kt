@@ -196,7 +196,7 @@ object MobileGluesRenderer : ConfigurableRenderer {
             id = "maxGlslCacheSize",
             title = R.string.renderer_config_mg_glslcache_title,
             description = R.string.renderer_config_mg_glslcache_desc,
-            defaultValue = ConfigScalar.IntValue(32),
+            defaultValue = ConfigScalar.IntValue(64),
             emptyValue = ConfigScalar.IntValue(-1),
             target = ConfigTarget.JsonField("maxGlslCacheSize")
         )
@@ -243,9 +243,9 @@ object MobileGluesRenderer : ConfigurableRenderer {
 
     override fun supportsSfpewByDefault(): Boolean = true
 
-    override fun getRendererName(): String = "MobileGlues"
+    override fun getRendererName(): String = "Vanguard"
 
-    override fun getRendererSummary(): String = "OpenGL 4.0"
+    override fun getRendererSummary(): String = "Vanguard Engine • OpenGL 4.0"
 
     override fun getMinMCVersion(config: ResolvedRendererConfig?): String? =
         // 关闭 SFPEW 兼容层后，1.17 之前的版本无法获得 FPE 支持

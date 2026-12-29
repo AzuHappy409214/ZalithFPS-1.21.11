@@ -1,0 +1,370 @@
+{
+    "info": {
+        "name": {
+            "default": "PojavLauncher (Classic)",
+            "matchQueue": [
+                {
+                    "language_tag": "vi",
+                    "value": "PojavLauncher (D-Pad)"
+                }
+            ]
+        },
+        "author": {
+            "default": "Vanguards",
+            "matchQueue": []
+        },
+        "description": {
+            "default": "Classic PojavLauncher D-Pad control layout (WASD swipe, PRI/SEC, Jump, Sneak, Hotbar shortcuts)",
+            "matchQueue": []
+        },
+        "versionCode": 1,
+        "versionName": "1.0"
+    },
+    "layers": [
+        {
+            "name": "gui",
+            "uuid": "pv0100000001",
+            "hide": false,
+            "visibilityType": "always",
+            "normalButtons": [
+                {
+                    "text": { "default": "GUI", "matchQueue": [] },
+                    "uuid": "pvbtn0000000000001",
+                    "position": { "x": 10000, "y": 0 },
+                    "buttonSize": {
+                        "type": "percentage", "widthDp": 50.0, "heightDp": 50.0,
+                        "widthPercentage": 2000, "heightPercentage": 1050,
+                        "widthReference": "screen_height", "heightReference": "screen_height"
+                    },
+                    "buttonStyle": "pvstyle00001",
+                    "visibilityType": "always",
+                    "clickEvents": [
+                        { "type": "switch_layer", "key": "pv0100000002" },
+                        { "type": "switch_layer", "key": "pv0100000003" },
+                        { "type": "switch_layer", "key": "pv0100000004" }
+                    ],
+                    "isSwipple": false, "isPenetrable": false, "isToggleable": false
+                }
+            ]
+        },
+        {
+            "name": "pojav_top",
+            "uuid": "pv0100000002",
+            "hide": false,
+            "visibilityType": "always",
+            "normalButtons": [
+                {
+                    "text": { "default": "Esc", "matchQueue": [] },
+                    "uuid": "pvbtn0000000000002",
+                    "position": { "x": 0, "y": 0 },
+                    "buttonSize": {
+                        "type": "percentage", "widthDp": 50.0, "heightDp": 50.0,
+                        "widthPercentage": 1900, "heightPercentage": 1000,
+                        "widthReference": "screen_height", "heightReference": "screen_height"
+                    },
+                    "buttonStyle": "pvstyle00001",
+                    "visibilityType": "always",
+                    "clickEvents": [ { "type": "key", "key": "GLFW_KEY_ESCAPE" } ],
+                    "isSwipple": false, "isPenetrable": false, "isToggleable": false
+                },
+                {
+                    "text": { "default": "F3", "matchQueue": [] },
+                    "uuid": "pvbtn0000000000003",
+                    "position": { "x": 980, "y": 0 },
+                    "buttonSize": {
+                        "type": "percentage", "widthDp": 50.0, "heightDp": 50.0,
+                        "widthPercentage": 1900, "heightPercentage": 1000,
+                        "widthReference": "screen_height", "heightReference": "screen_height"
+                    },
+                    "buttonStyle": "pvstyle00001",
+                    "visibilityType": "always",
+                    "clickEvents": [ { "type": "key", "key": "GLFW_KEY_F3" } ],
+                    "isSwipple": false, "isPenetrable": false, "isToggleable": false
+                },
+                {
+                    "text": { "default": "F5", "matchQueue": [] },
+                    "uuid": "pvbtn0000000000004",
+                    "position": { "x": 1960, "y": 0 },
+                    "buttonSize": {
+                        "type": "percentage", "widthDp": 50.0, "heightDp": 50.0,
+                        "widthPercentage": 1900, "heightPercentage": 1000,
+                        "widthReference": "screen_height", "heightReference": "screen_height"
+                    },
+                    "buttonStyle": "pvstyle00001",
+                    "visibilityType": "always",
+                    "clickEvents": [ { "type": "key", "key": "GLFW_KEY_F5" } ],
+                    "isSwipple": false, "isPenetrable": false, "isToggleable": false
+                },
+                {
+                    "text": { "default": "Tab", "matchQueue": [] },
+                    "uuid": "pvbtn0000000000005",
+                    "position": { "x": 0, "y": 1150 },
+                    "buttonSize": {
+                        "type": "percentage", "widthDp": 50.0, "heightDp": 50.0,
+                        "widthPercentage": 1900, "heightPercentage": 1000,
+                        "widthReference": "screen_height", "heightReference": "screen_height"
+                    },
+                    "buttonStyle": "pvstyle00001",
+                    "visibilityType": "always",
+                    "clickEvents": [ { "type": "key", "key": "GLFW_KEY_TAB" } ],
+                    "isSwipple": false, "isPenetrable": false, "isToggleable": false
+                },
+                {
+                    "text": { "default": "Chat", "matchQueue": [] },
+                    "uuid": "pvbtn0000000000006",
+                    "position": { "x": 980, "y": 1150 },
+                    "buttonSize": {
+                        "type": "percentage", "widthDp": 50.0, "heightDp": 50.0,
+                        "widthPercentage": 1900, "heightPercentage": 1000,
+                        "widthReference": "screen_height", "heightReference": "screen_height"
+                    },
+                    "buttonStyle": "pvstyle00001",
+                    "visibilityType": "always",
+                    "clickEvents": [ { "type": "key", "key": "GLFW_KEY_T" } ],
+                    "isSwipple": false, "isPenetrable": false, "isToggleable": false
+                },
+                {
+                    "text": { "default": "Q", "matchQueue": [] },
+                    "uuid": "pvbtn0000000000007",
+                    "position": { "x": 1960, "y": 1150 },
+                    "buttonSize": {
+                        "type": "percentage", "widthDp": 50.0, "heightDp": 50.0,
+                        "widthPercentage": 1900, "heightPercentage": 1000,
+                        "widthReference": "screen_height", "heightReference": "screen_height"
+                    },
+                    "buttonStyle": "pvstyle00001",
+                    "visibilityType": "always",
+                    "clickEvents": [ { "type": "key", "key": "GLFW_KEY_Q" } ],
+                    "isSwipple": false, "isPenetrable": false, "isToggleable": false
+                },
+                {
+                    "text": { "default": "E", "matchQueue": [] },
+                    "uuid": "pvbtn0000000000008",
+                    "position": { "x": 7400, "y": 9800 },
+                    "buttonSize": {
+                        "type": "percentage", "widthDp": 50.0, "heightDp": 50.0,
+                        "widthPercentage": 1250, "heightPercentage": 1250,
+                        "widthReference": "screen_height", "heightReference": "screen_height"
+                    },
+                    "buttonStyle": "pvstyle00001",
+                    "visibilityType": "always",
+                    "clickEvents": [ { "type": "key", "key": "GLFW_KEY_E" } ],
+                    "isSwipple": false, "isPenetrable": false, "isToggleable": false
+                }
+            ]
+        },
+        {
+            "name": "pojav_dpad",
+            "uuid": "pv0100000003",
+            "hide": false,
+            "visibilityType": "in_game",
+            "normalButtons": [
+                {
+                    "text": { "default": "▲", "matchQueue": [] },
+                    "uuid": "pvbtn0000000000009",
+                    "position": { "x": 1250, "y": 5300 },
+                    "buttonSize": {
+                        "type": "percentage", "widthDp": 50.0, "heightDp": 50.0,
+                        "widthPercentage": 1450, "heightPercentage": 1450,
+                        "widthReference": "screen_height", "heightReference": "screen_height"
+                    },
+                    "buttonStyle": "pvstyle00001",
+                    "visibilityType": "always",
+                    "clickEvents": [ { "type": "key", "key": "GLFW_KEY_W" } ],
+                    "isSwipple": true, "isPenetrable": false, "isToggleable": false
+                },
+                {
+                    "text": { "default": "▼", "matchQueue": [] },
+                    "uuid": "pvbtn0000000000010",
+                    "position": { "x": 1250, "y": 8500 },
+                    "buttonSize": {
+                        "type": "percentage", "widthDp": 50.0, "heightDp": 50.0,
+                        "widthPercentage": 1450, "heightPercentage": 1450,
+                        "widthReference": "screen_height", "heightReference": "screen_height"
+                    },
+                    "buttonStyle": "pvstyle00001",
+                    "visibilityType": "always",
+                    "clickEvents": [ { "type": "key", "key": "GLFW_KEY_S" } ],
+                    "isSwipple": true, "isPenetrable": false, "isToggleable": false
+                },
+                {
+                    "text": { "default": "◀", "matchQueue": [] },
+                    "uuid": "pvbtn0000000000011",
+                    "position": { "x": 450, "y": 6900 },
+                    "buttonSize": {
+                        "type": "percentage", "widthDp": 50.0, "heightDp": 50.0,
+                        "widthPercentage": 1450, "heightPercentage": 1450,
+                        "widthReference": "screen_height", "heightReference": "screen_height"
+                    },
+                    "buttonStyle": "pvstyle00001",
+                    "visibilityType": "always",
+                    "clickEvents": [ { "type": "key", "key": "GLFW_KEY_A" } ],
+                    "isSwipple": true, "isPenetrable": false, "isToggleable": false
+                },
+                {
+                    "text": { "default": "▶", "matchQueue": [] },
+                    "uuid": "pvbtn0000000000012",
+                    "position": { "x": 2050, "y": 6900 },
+                    "buttonSize": {
+                        "type": "percentage", "widthDp": 50.0, "heightDp": 50.0,
+                        "widthPercentage": 1450, "heightPercentage": 1450,
+                        "widthReference": "screen_height", "heightReference": "screen_height"
+                    },
+                    "buttonStyle": "pvstyle00001",
+                    "visibilityType": "always",
+                    "clickEvents": [ { "type": "key", "key": "GLFW_KEY_D" } ],
+                    "isSwipple": true, "isPenetrable": false, "isToggleable": false
+                },
+                {
+                    "text": { "default": "Shift", "matchQueue": [] },
+                    "uuid": "pvbtn0000000000013",
+                    "position": { "x": 1250, "y": 6900 },
+                    "buttonSize": {
+                        "type": "percentage", "widthDp": 50.0, "heightDp": 50.0,
+                        "widthPercentage": 1350, "heightPercentage": 1350,
+                        "widthReference": "screen_height", "heightReference": "screen_height"
+                    },
+                    "buttonStyle": "pvstyle00002",
+                    "visibilityType": "always",
+                    "clickEvents": [ { "type": "key", "key": "GLFW_KEY_LEFT_SHIFT" } ],
+                    "isSwipple": false, "isPenetrable": false, "isToggleable": true
+                },
+                {
+                    "text": { "default": "Ctrl", "matchQueue": [] },
+                    "uuid": "pvbtn0000000000014",
+                    "position": { "x": 450, "y": 5300 },
+                    "buttonSize": {
+                        "type": "percentage", "widthDp": 50.0, "heightDp": 50.0,
+                        "widthPercentage": 1400, "heightPercentage": 1200,
+                        "widthReference": "screen_height", "heightReference": "screen_height"
+                    },
+                    "buttonStyle": "pvstyle00001",
+                    "visibilityType": "always",
+                    "clickEvents": [ { "type": "key", "key": "GLFW_KEY_LEFT_CONTROL" } ],
+                    "isSwipple": false, "isPenetrable": false, "isToggleable": true
+                }
+            ]
+        },
+        {
+            "name": "pojav_actions",
+            "uuid": "pv0100000004",
+            "hide": false,
+            "visibilityType": "always",
+            "normalButtons": [
+                {
+                    "text": { "default": "PRI", "matchQueue": [] },
+                    "uuid": "pvbtn0000000000015",
+                    "position": { "x": 7900, "y": 5500 },
+                    "buttonSize": {
+                        "type": "percentage", "widthDp": 50.0, "heightDp": 50.0,
+                        "widthPercentage": 2000, "heightPercentage": 1400,
+                        "widthReference": "screen_height", "heightReference": "screen_height"
+                    },
+                    "buttonStyle": "pvstyle00001",
+                    "visibilityType": "always",
+                    "clickEvents": [ { "type": "launcher_event", "key": "GLFW_MOUSE_BUTTON_LEFT" } ],
+                    "isSwipple": false, "isPenetrable": true, "isToggleable": false
+                },
+                {
+                    "text": { "default": "SEC", "matchQueue": [] },
+                    "uuid": "pvbtn0000000000016",
+                    "position": { "x": 9100, "y": 5500 },
+                    "buttonSize": {
+                        "type": "percentage", "widthDp": 50.0, "heightDp": 50.0,
+                        "widthPercentage": 2000, "heightPercentage": 1400,
+                        "widthReference": "screen_height", "heightReference": "screen_height"
+                    },
+                    "buttonStyle": "pvstyle00001",
+                    "visibilityType": "always",
+                    "clickEvents": [ { "type": "launcher_event", "key": "GLFW_MOUSE_BUTTON_RIGHT" } ],
+                    "isSwipple": false, "isPenetrable": true, "isToggleable": false
+                },
+                {
+                    "text": { "default": "Jump", "matchQueue": [] },
+                    "uuid": "pvbtn0000000000017",
+                    "position": { "x": 8500, "y": 7600 },
+                    "buttonSize": {
+                        "type": "percentage", "widthDp": 50.0, "heightDp": 50.0,
+                        "widthPercentage": 2400, "heightPercentage": 1650,
+                        "widthReference": "screen_height", "heightReference": "screen_height"
+                    },
+                    "buttonStyle": "pvstyle00002",
+                    "visibilityType": "always",
+                    "clickEvents": [ { "type": "key", "key": "GLFW_KEY_SPACE" } ],
+                    "isSwipple": false, "isPenetrable": false, "isToggleable": false
+                }
+            ]
+        }
+    ],
+    "styles": [
+        {
+            "name": "vanguard_glass",
+            "uuid": "pvstyle00001",
+            "animateSwap": false,
+            "commonStyle": false,
+            "lightStyle": {
+                "alpha": 0.9,
+                "pressedAlpha": 1.0,
+                "backgroundColor": 1712265002,
+                "pressedBackgroundColor": 2570632696,
+                "contentColor": 4294967295,
+                "pressedContentColor": 4294967295,
+                "borderWidth": 2,
+                "pressedBorderWidth": 2,
+                "borderColor": 1728053247,
+                "pressedBorderColor": 4286436348,
+                "borderRadius": { "topStart": 20.0, "topEnd": 20.0, "bottomEnd": 20.0, "bottomStart": 20.0 },
+                "pressedBorderRadius": { "topStart": 20.0, "topEnd": 20.0, "bottomEnd": 20.0, "bottomStart": 20.0 }
+            },
+            "darkStyle": {
+                "alpha": 0.9,
+                "pressedAlpha": 1.0,
+                "backgroundColor": 1712265002,
+                "pressedBackgroundColor": 2570632696,
+                "contentColor": 4294967295,
+                "pressedContentColor": 4294967295,
+                "borderWidth": 2,
+                "pressedBorderWidth": 2,
+                "borderColor": 1728053247,
+                "pressedBorderColor": 4286436348,
+                "borderRadius": { "topStart": 20.0, "topEnd": 20.0, "bottomEnd": 20.0, "bottomStart": 20.0 },
+                "pressedBorderRadius": { "topStart": 20.0, "topEnd": 20.0, "bottomEnd": 20.0, "bottomStart": 20.0 }
+            }
+        },
+        {
+            "name": "vanguard_accent",
+            "uuid": "pvstyle00002",
+            "animateSwap": false,
+            "commonStyle": false,
+            "lightStyle": {
+                "alpha": 0.95,
+                "pressedAlpha": 1.0,
+                "backgroundColor": 2282661353,
+                "pressedBackgroundColor": 3426270712,
+                "contentColor": 4294967295,
+                "pressedContentColor": 4294967295,
+                "borderWidth": 2,
+                "pressedBorderWidth": 2,
+                "borderColor": 2583691263,
+                "pressedBorderColor": 4294967295,
+                "borderRadius": { "topStart": 28.0, "topEnd": 28.0, "bottomEnd": 28.0, "bottomStart": 28.0 },
+                "pressedBorderRadius": { "topStart": 28.0, "topEnd": 28.0, "bottomEnd": 28.0, "bottomStart": 28.0 }
+            },
+            "darkStyle": {
+                "alpha": 0.95,
+                "pressedAlpha": 1.0,
+                "backgroundColor": 2282661353,
+                "pressedBackgroundColor": 3426270712,
+                "contentColor": 4294967295,
+                "pressedContentColor": 4294967295,
+                "borderWidth": 2,
+                "pressedBorderWidth": 2,
+                "borderColor": 2583691263,
+                "pressedBorderColor": 4294967295,
+                "borderRadius": { "topStart": 28.0, "topEnd": 28.0, "bottomEnd": 28.0, "bottomStart": 28.0 },
+                "pressedBorderRadius": { "topStart": 28.0, "topEnd": 28.0, "bottomEnd": 28.0, "bottomStart": 28.0 }
+            }
+        }
+    ],
+    "editorVersion": 12
+}
