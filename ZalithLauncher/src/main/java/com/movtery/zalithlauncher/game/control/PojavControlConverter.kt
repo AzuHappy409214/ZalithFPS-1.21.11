@@ -37,8 +37,7 @@ import com.movtery.layer_controller.data.lang.createTranslatable
 import com.movtery.layer_controller.event.ClickEvent
 import com.movtery.layer_controller.layout.ControlLayer
 import com.movtery.layer_controller.layout.ControlLayout
-import com.movtery.layer_controller.utils.getAButtonUUID
-import com.movtery.layer_controller.utils.randomUUID
+import java.util.UUID
 import com.movtery.zalithlauncher.ui.control.event.LAUNCHER_EVENT_SCROLL_DOWN
 import com.movtery.zalithlauncher.ui.control.event.LAUNCHER_EVENT_SCROLL_UP
 import com.movtery.zalithlauncher.ui.control.event.LAUNCHER_EVENT_SWITCH_IME
@@ -66,6 +65,12 @@ object PojavControlConverter {
     private const val REF_SCREEN_HEIGHT = 412.0
     private const val REF_DP_PX = 1.0
     private const val REF_MARGIN = 2.0
+
+    private fun randomUUID(length: Int = 12): String =
+        UUID.randomUUID().toString().replace("-", "").take(length)
+
+    private fun getAButtonUUID(): String =
+        UUID.randomUUID().toString().replace("-", "").take(16)
 
     // PojavLauncher special button keycodes
     private const val SPECIALBTN_KEYBOARD = -1
@@ -406,7 +411,7 @@ object PojavControlConverter {
                 val cH = (((childObj["height"] as? JsonPrimitive)?.floatOrNull ?: 50f) * sizeScale).coerceAtLeast(MIN_SIZE_DP).toDouble()
                 val step = childIdx + 1
                 val gap = 4.0
-                val overridePos = when (orientation.uppercase()) {
+                val overridePos: Pair<Double, Double>? = when (orientation.uppercase()) {
                     "UP" -> pX to (pY - step * (cH + gap)).coerceAtLeast(0.0)
                     "DOWN" -> pX to (pY + step * (cH + gap)).coerceAtMost(REF_SCREEN_HEIGHT - cH)
                     "LEFT" -> (pX - step * (cW + gap)).coerceAtLeast(0.0) to pY
