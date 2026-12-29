@@ -18,7 +18,15 @@
 
 package com.movtery.zalithlauncher.ui.screens.content
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -489,9 +497,14 @@ private fun VersionsContent(
                 }
             }
 
-            // 启动游戏按钮
+            // 启动游戏按钮 (Vanguards Liquid Glass Accent)
             ScalingIconButton(
-                modifier = Modifier.padding(end = 8.dp),
+                modifier = Modifier
+                    .padding(end = 8.dp)
+                    .size(40.dp)
+                    .clip(CircleShape)
+                    .background(Color(0x400EA5E9))
+                    .border(1.dp, Color(0x9967E8F9), CircleShape),
                 onClick = {
                     onLaunchGame(null)
                 }
@@ -499,6 +512,7 @@ private fun VersionsContent(
                 Icon(
                     painter = painterResource(R.drawable.ic_play_arrow_filled),
                     contentDescription = stringResource(R.string.main_launch_game),
+                    tint = Color(0xFFD6F7FF)
                 )
             }
         }
@@ -569,7 +583,36 @@ private fun ActionMenuContent(
             )
             .then(modifier)
     ) {
-        val (versionLayout, petModel) = createRefs()
+        val (brandBadge, versionLayout, petModel) = createRefs()
+
+        Row(
+            modifier = Modifier
+                .constrainAs(brandBadge) {
+                    top.linkTo(parent.top, margin = 4.dp)
+                    end.linkTo(parent.end)
+                }
+                .clip(RoundedCornerShape(999.dp))
+                .background(Color(0x660B1628))
+                .border(1.dp, Color(0x4467E8F9), RoundedCornerShape(999.dp))
+                .padding(horizontal = 10.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(6.dp)
+                    .clip(CircleShape)
+                    .background(Color(0xFF38BDF8))
+            )
+            Text(
+                text = "VANGUARD ENGINE",
+                style = MaterialTheme.typography.labelSmall.copy(
+                    fontWeight = FontWeight.SemiBold,
+                    letterSpacing = 0.8.sp
+                ),
+                color = Color(0xFFBAE6FD)
+            )
+        }
 
         PetModelContent(
             modifier = Modifier
@@ -577,7 +620,7 @@ private fun ActionMenuContent(
                 .constrainAs(petModel) {
                     start.linkTo(parent.start)
                     end.linkTo(parent.end)
-                    top.linkTo(parent.top)
+                    top.linkTo(brandBadge.bottom)
                     bottom.linkTo(anchor = versionLayout.top)
                     height = Dimension.fillToConstraints
                 },
@@ -590,7 +633,7 @@ private fun ActionMenuContent(
                 .constrainAs(versionLayout) {
                     bottom.linkTo(anchor = parent.bottom)
                 },
-            verticalArrangement = Arrangement.spacedBy(2.dp)
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             val accShape = rememberSettingsCardShape(CardPosition.Top)
             val bottomShape = rememberSettingsCardShape(CardPosition.Bottom)
@@ -630,7 +673,7 @@ private fun ActionMenuContent(
                     .alpha(
                         if (LocalGuideStep.current == GuideKeys.Main.Step.VersionList) 0f else 1f
                     ),
-                horizontalArrangement = Arrangement.spacedBy(2.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 if (isRefreshing) {
                     BackgroundCard(

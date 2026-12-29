@@ -61,9 +61,9 @@ private fun liquidGlassBorder(): BorderStroke = BorderStroke(
     width = 1.dp,
     brush = Brush.linearGradient(
         colors = listOf(
-            Color.White.copy(alpha = 0.30f),
+            Color.White.copy(alpha = 0.28f),
             Color.White.copy(alpha = 0.06f),
-            Color(0xFF7DD3FC).copy(alpha = 0.22f)
+            Color(0xFF67E8F9).copy(alpha = 0.24f)
         )
     )
 )
@@ -72,13 +72,13 @@ private fun liquidGlassBorder(): BorderStroke = BorderStroke(
 fun BackgroundCard(
     modifier: Modifier = Modifier,
     influencedByBackground: Boolean = true,
-    shape: Shape = RoundedCornerShape(20.dp),
+    shape: Shape = RoundedCornerShape(22.dp),
     colors: CardColors = CardDefaults.cardColors(
         containerColor = cardColor(influencedByBackground),
         contentColor = onCardColor()
     ),
     elevation: CardElevation = flatCardElevation(),
-    blur: Int = LauncherSettings.backgroundBlur.state,
+    blur: Int = 0,
     border: BorderStroke? = liquidGlassBorder(),
     content: @Composable ColumnScope.() -> Unit
 ) {
@@ -104,14 +104,14 @@ fun BackgroundCard(
 fun BackgroundCard(
     modifier: Modifier = Modifier,
     influencedByBackground: Boolean = true,
-    shape: Shape = RoundedCornerShape(20.dp),
+    shape: Shape = RoundedCornerShape(22.dp),
     colors: CardColors = CardDefaults.cardColors(
         containerColor = cardColor(influencedByBackground),
         contentColor = onCardColor(),
         disabledContainerColor = cardColor(influencedByBackground)
     ),
     elevation: CardElevation = flatCardElevation(),
-    blur: Int = LauncherSettings.backgroundBlur.state,
+    blur: Int = 0,
     border: BorderStroke? = liquidGlassBorder(),
     onClick: () -> Unit,
     enabled: Boolean = true,

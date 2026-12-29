@@ -75,11 +75,9 @@ fun Modifier.backgroundGlass(
     color: Color,
     enabled: Boolean = true,
 ): Modifier {
-    if (LauncherSettings.backgroundBlurType.state == BackgroundBlur.Background) return this
-    if (!enabled) return this
-    val background = LocalBackgroundViewModel.current?.takeIf { it.isValid } ?: return this
-    if (blur <= 0 || LauncherSettings.launcherBackgroundOpacity.state >= 100) return this
-    return this then GlassElement(blur, color, background)
+    // Vanguards lightweight Liquid Glass: avoid costly per-card GPU blur/Softlight overdraw
+    // to keep 90Hz UI silky smooth on Mali-G57 GPUs.
+    return this
 }
 
 /**

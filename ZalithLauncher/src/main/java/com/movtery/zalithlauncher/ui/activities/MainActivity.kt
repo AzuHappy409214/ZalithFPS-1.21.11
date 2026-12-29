@@ -235,12 +235,7 @@ class MainActivity : BaseAppCompatActivity() {
             }
         }
 
-        //拉取当月赞助者数据
-        lifecycleScope.launch {
-            sponsorsViewModel.loadOnStart(
-                showLastMonth = GuideProgress.isPlayed(GuideKeys.Main) && !isImporting
-            )
-        }
+        // Sponsor popup disabled for Vanguards
 
         //错误信息展示
         lifecycleScope.launch {
@@ -417,23 +412,7 @@ class MainActivity : BaseAppCompatActivity() {
                     }
                 }
 
-                //显示赞助支持的小弹窗
-                if (!isImporting && finishedGame.state >= 100 && showSponsorship.state) {
-                    SimpleAlertDialog(
-                        title = stringResource(R.string.about_sponsor),
-                        text = stringResource(R.string.game_saponsorship_finished_game, finishedGame.state),
-                        dismissText = stringResource(R.string.generic_close),
-                        onDismiss = {
-                            showSponsorship.save(false)
-                        },
-                        onConfirm = {
-                            showSponsorship.save(false)
-                            eventViewModel.sendEvent(
-                                EventViewModel.Event.OpenLink(URL_SUPPORT)
-                            )
-                        }
-                    )
-                }
+                // Sponsorship prompt disabled for Vanguards
 
                 ModpackImportOperation(
                     operation = modpackImportViewModel.importOperation,
@@ -518,13 +497,7 @@ class MainActivity : BaseAppCompatActivity() {
                     onLinkClick = { eventViewModel.sendEvent(EventViewModel.Event.OpenLink(it)) }
                 )
 
-                //当月赞助者对话框 / 上月赞助者结算报告
-                SponsorsDialog(
-                    viewModel = sponsorsViewModel,
-                    onSupportClick = {
-                        eventViewModel.sendEvent(EventViewModel.Event.OpenLink(URL_SUPPORT))
-                    }
-                )
+                // Upstream sponsor report dialog disabled for Vanguards
 
                 //版本修改操作流程
                 ModifyVersionOperation(
@@ -705,6 +678,7 @@ class MainActivity : BaseAppCompatActivity() {
                         }
                         ControlManager.importControl(
                             inputStream = inputStream,
+                            displayName = uri.lastPathSegment,
                             onSerializationError = {
                                 showError(
                                     message = buildAppendedText {

@@ -42,10 +42,18 @@ fun onBackgroundColor(): Color = MaterialTheme.colorScheme.onSurfaceVariant
 @Composable
 fun cardColor(
     influencedByBackground: Boolean = true
-): Color = influencedByBackgroundColor(
-    color = MaterialTheme.colorScheme.surfaceBright,
-    enabled = influencedByBackground
-)
+): Color {
+    val isDark = isLauncherInDarkTheme()
+    val glassBase = if (isDark) {
+        Color(0xB80E1B30)
+    } else {
+        Color(0xCCF2F8FF)
+    }
+    return influencedByBackgroundColor(
+        color = glassBase,
+        enabled = influencedByBackground
+    )
+}
 @Composable
 fun onCardColor(): Color = MaterialTheme.colorScheme.onSurface
 /**
@@ -53,8 +61,15 @@ fun onCardColor(): Color = MaterialTheme.colorScheme.onSurface
  */
 @Composable
 fun cardTitleColor(
-    alpha: Float = 0.5f
-): Color = MaterialTheme.colorScheme.surface.copy(alpha = alpha)
+    alpha: Float = 0.55f
+): Color {
+    val isDark = isLauncherInDarkTheme()
+    return if (isDark) {
+        Color(0xFF0A1426).copy(alpha = alpha)
+    } else {
+        Color(0xFFE7F3FF).copy(alpha = alpha)
+    }
+}
 
 /**
  * 卡片上的Item的背景颜色
@@ -65,12 +80,13 @@ fun itemColor(
     influencedByBackground: Boolean = true,
     isDark: Boolean = isLauncherInDarkTheme()
 ): Color {
+    val glassItem = if (isDark) {
+        Color(0x6E182B47)
+    } else {
+        Color(0xA6DFEEFC)
+    }
     return influencedByBackgroundColor(
-        color = if (isDark) {
-            MaterialTheme.colorScheme.surfaceVariant
-        } else {
-            MaterialTheme.colorScheme.surfaceColorAtElevation(2.dp)
-        },
+        color = glassItem,
         enabled = influencedByBackground
     )
 }

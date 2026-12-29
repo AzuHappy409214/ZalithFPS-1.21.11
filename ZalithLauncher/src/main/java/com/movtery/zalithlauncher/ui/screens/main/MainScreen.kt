@@ -27,7 +27,18 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import com.movtery.zalithlauncher.setting.enums.isLauncherInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -160,14 +171,56 @@ fun MainScreen(
 
     val isBackgroundValid = LocalBackgroundViewModel.current?.isValid == true
     val launcherBackgroundOpacity = LauncherSettings.launcherBackgroundOpacity.state.toFloat() / 100f
+    val isDark = isLauncherInDarkTheme()
 
-    val backgroundColor = if (isBackgroundValid) {
-        backgroundColor().copy(alpha = launcherBackgroundOpacity)
-    } else backgroundColor()
+    val rootBackgroundModifier = if (isBackgroundValid) {
+        Modifier.background(backgroundColor().copy(alpha = launcherBackgroundOpacity))
+    } else {
+        Modifier.drawWithCache {
+            val baseBrush = if (isDark) {
+                Brush.linearGradient(
+                    colors = listOf(Color(0xFF040812), Color(0xFF081426), Color(0xFF050C1B)),
+                    start = Offset.Zero,
+                    end = Offset(size.width, size.height)
+                )
+            } else {
+                Brush.linearGradient(
+                    colors = listOf(Color(0xFFEEF6FF), Color(0xFFDCEEFF), Color(0xFFF3F8FF)),
+                    start = Offset.Zero,
+                    end = Offset(size.width, size.height)
+                )
+            }
+            val glowA = Brush.radialGradient(
+                colors = if (isDark) {
+                    listOf(Color(0x380EA5E9), Color.Transparent)
+                } else {
+                    listOf(Color(0x3338BDF8), Color.Transparent)
+                },
+                center = Offset(size.width * 0.14f, size.height * 0.16f),
+                radius = size.maxDimension * 0.55f
+            )
+            val glowB = Brush.radialGradient(
+                colors = if (isDark) {
+                    listOf(Color(0x306366F1), Color.Transparent)
+                } else {
+                    listOf(Color(0x28818CF8), Color.Transparent)
+                },
+                center = Offset(size.width * 0.88f, size.height * 0.82f),
+                radius = size.maxDimension * 0.58f
+            )
+            onDrawBehind {
+                drawRect(brush = baseBrush)
+                drawRect(brush = glowA)
+                drawRect(brush = glowB)
+            }
+        }
+    }
 
     Surface(
-        modifier = Modifier.fillMaxSize(),
-        color = backgroundColor,
+        modifier = Modifier
+            .fillMaxSize()
+            .then(rootBackgroundModifier),
+        color = Color.Transparent,
         contentColor = onBackgroundColor()
     ) {
         Column(
@@ -177,7 +230,10 @@ fun MainScreen(
             TopBar(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(40.dp),
+                    .height(48.dp)
+                    .background(
+                        if (isDark) Color(0x7A071020) else Color(0x99F1F8FF)
+                    ),
                 mainScreenKey = mainScreenKey,
                 inLauncherScreen = inLauncherScreen,
                 taskRunning = taskRunning,
@@ -212,6 +268,22 @@ fun MainScreen(
                 changeExpandedState = {
                     changeTasksExpandedState()
                 },
+            )
+
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(1.dp)
+                    .background(
+                        Brush.horizontalGradient(
+                            colors = listOf(
+                                Color.Transparent,
+                                Color(0xFF67E8F9).copy(alpha = if (isDark) 0.28f else 0.45f),
+                                Color.White.copy(alpha = if (isDark) 0.14f else 0.35f),
+                                Color.Transparent
+                            )
+                        )
+                    )
             )
 
             Box(
@@ -342,12 +414,56 @@ private fun <E: TitledNavKey> TopBar(
 
                 if (parent == null) {
                     if (festivals.isEmpty()) {
-                        Text(
-                            text = BuildKeys.LAUNCHER_IDENTIFIER,
-                            style = style,
-                            softWrap = softWarp,
-                            maxLines = maxLines
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Image(
+                                modifier = Modifier
+                                    .size(26.dp)
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .border(
+                                        width = 1.dp,
+                                        color = Color(0xFF67E8F9).copy(alpha = 0.45f),
+                                        shape = RoundedCornerShape(8.dp)
+                                    ),
+                                painter = painterResource(R.drawable.img_launcher),
+                                contentDescription = BuildKeys.LAUNCHER_IDENTIFIER,
+                                contentScale = ContentScale.Crop
+                            )
+                            Text(
+                                text = BuildKeys.LAUNCHER_IDENTIFIER.uppercase(),
+                                style = style.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    letterSpacing = 1.2.sp
+                                ),
+                                color = MaterialTheme.colorScheme.onSurface,
+                                softWrap = softWarp,
+                                maxLines = maxLines
+                            )
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(999.dp))
+                                    .background(Color(0xFF0EA5E9).copy(alpha = 0.20f))
+                                    .border(
+                                        width = 0.75.dp,
+                                        color = Color(0xFF67E8F9).copy(alpha = 0.40f),
+                                        shape = RoundedCornerShape(999.dp)
+                                    )
+                                    .padding(horizontal = 8.dp, vertical = 2.dp)
+                            ) {
+                                Text(
+                                    text = "1.21.11",
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        fontWeight = FontWeight.SemiBold,
+                                        letterSpacing = 0.4.sp
+                                    ),
+                                    color = Color(0xFF7DD3FC),
+                                    softWrap = false,
+                                    maxLines = 1
+                                )
+                            }
+                        }
                     } else {
                         FestivalTitleText(
                             festivals = festivals,

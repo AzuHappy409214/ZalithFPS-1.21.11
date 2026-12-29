@@ -1,8 +1,12 @@
 {
     "info": {
         "name": {
-            "default": "Zalith 2 (Joystick)",
+            "default": "Vanguards (Joystick)",
             "matchQueue": [
+                {
+                    "language_tag": "vi",
+                    "value": "Vanguards (Cần gạt)"
+                },
                 {
                     "language_tag": "zh",
                     "value": "預設"

@@ -96,8 +96,6 @@ private val controlTabs = listOf(
     IconTab(R.drawable.ic_dashboard_filled),
     //虚拟鼠标设置
     IconTab(R.drawable.ic_mouse_filled, iconSize = 16.dp),
-    //手柄设置
-    IconTab(R.drawable.ic_sports_esports_filled),
     //手势控制设置
     IconTab(R.drawable.ic_touch_app_filled),
     //陀螺仪设置
@@ -127,23 +125,24 @@ fun GameMenuSubscreen(
         state = state,
         closeScreen = closeScreen,
         leftMenuContent = {
-            val pagerState = rememberPagerState(pageCount = { controlTabs.size })
+            val safeTabIndex = controlMenuTabIndex.coerceIn(0, controlTabs.lastIndex)
+            val pagerState = rememberPagerState(initialPage = safeTabIndex, pageCount = { controlTabs.size })
 
-            LaunchedEffect(controlMenuTabIndex) {
-                pagerState.animateScrollToPage(controlMenuTabIndex)
+            LaunchedEffect(safeTabIndex) {
+                pagerState.animateScrollToPage(safeTabIndex)
             }
 
             Column {
                 //顶贴标签栏
                 SecondaryScrollableTabRow(
-                    selectedTabIndex = controlMenuTabIndex,
+                    selectedTabIndex = safeTabIndex,
                     edgePadding = 0.dp,
                     minTabWidth = 58.dp,
                     containerColor = cardTitleColor(),
                 ) {
                     controlTabs.forEachIndexed { index, iconTab ->
                         Tab(
-                            selected = index == controlMenuTabIndex,
+                            selected = index == safeTabIndex,
                             onClick = {
                                 onControlMenuTabChange(index)
                             },
@@ -177,12 +176,8 @@ fun GameMenuSubscreen(
                             )
                         }
                         1 -> ControlMouse(modifier = Modifier.fillMaxSize())
-                        2 -> ControlGamepad(
-                            modifier = Modifier.fillMaxSize(),
-                            gamepadViewModel = gamepadViewModel
-                        )
-                        3 -> ControlGesture(modifier = Modifier.fillMaxSize())
-                        4 -> ControlGyroscope(modifier = Modifier.fillMaxSize())
+                        2 -> ControlGesture(modifier = Modifier.fillMaxSize())
+                        3 -> ControlGyroscope(modifier = Modifier.fillMaxSize())
                     }
                 }
             }
@@ -267,17 +262,6 @@ private fun GameActionContent(
                     contentColor = contentColor,
                 )
             }
-        }
-
-        //NoteWeaver 播放器
-        item {
-            MenuTextButton(
-                modifier = Modifier.fillMaxWidth(),
-                text = "NoteWeaver",
-                onClick = onOpenNoteWeaver,
-                color = color,
-                contentColor = contentColor,
-            )
         }
 
         item {

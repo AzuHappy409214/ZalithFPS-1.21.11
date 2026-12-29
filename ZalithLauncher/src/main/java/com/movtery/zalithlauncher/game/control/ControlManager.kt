@@ -212,12 +212,14 @@ object ControlManager {
         onSerializationError: (Exception) -> Unit,
         catchedError: (Exception) -> Unit,
         onFinished: () -> Unit = {},
+        displayName: String? = null,
     ) = withContext(Dispatchers.IO) {
         val file = getNewRandomFile()
         try {
             inputStream.use { stream ->
                 val jsonString = stream.readString()
-                val layout = loadLayoutFromString(jsonString)
+                val layout = PojavControlConverter.tryConvert(jsonString, displayName)
+                    ?: loadLayoutFromString(jsonString)
                 layout.saveToFile(file)
             }
             onFinished()

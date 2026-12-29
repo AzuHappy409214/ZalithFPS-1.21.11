@@ -77,7 +77,7 @@ object LauncherSettings : SettingsRegistry() {
     /**
      * 动画速度
      */
-    val launcherAnimateSpeedLevel = intSetting("launcherAnimateSpeedLevel", 14, 1..30)
+    val launcherAnimateSpeedLevel = intSetting("launcherAnimateSpeedLevel", 20, 1..30)
 
     /**
      * 主界面操作菜单的停泊侧
@@ -92,7 +92,7 @@ object LauncherSettings : SettingsRegistry() {
     /**
      * 启动器背景元素不透明度
      */
-    val launcherBackgroundOpacity = intSetting("launcherBackgroundOpacity", 62, 20..100)
+    val launcherBackgroundOpacity = intSetting("launcherBackgroundOpacity", 78, 20..100)
 
     /**
      * 启动器视频背景音量
@@ -102,12 +102,12 @@ object LauncherSettings : SettingsRegistry() {
     /**
      * 启动器背景模糊效果
      */
-    val backgroundBlur = intSetting("backgroundBlur", 18, 0..40)
+    val backgroundBlur = intSetting("backgroundBlur", 0, 0..40)
 
     /**
      * 启动器背景模糊效果类型
      */
-    val backgroundBlurType = enumSetting("backgroundBlurType", BackgroundBlur.Foreground)
+    val backgroundBlurType = enumSetting("backgroundBlurType", BackgroundBlur.Background)
 
     /**
      * 启动器日志保留天数
