@@ -411,12 +411,27 @@ object PojavControlConverter {
                 val cH = (((childObj["height"] as? JsonPrimitive)?.floatOrNull ?: 50f) * sizeScale).coerceAtLeast(MIN_SIZE_DP).toDouble()
                 val step = childIdx + 1
                 val gap = 4.0
-                val overridePos: Pair<Double, Double>? = when (orientation.uppercase()) {
-                    "UP" -> pX to (pY - step * (cH + gap)).coerceAtLeast(0.0)
-                    "DOWN" -> pX to (pY + step * (cH + gap)).coerceAtMost(REF_SCREEN_HEIGHT - cH)
-                    "LEFT" -> (pX - step * (cW + gap)).coerceAtLeast(0.0) to pY
-                    "RIGHT" -> (pX + step * (cW + gap)).coerceAtMost(REF_SCREEN_WIDTH - cW)
-                    else -> null // FREE uses child's own dynamicX/dynamicY
+                val overridePos: Pair<Double, Double>?
+                when (orientation.uppercase()) {
+                    "UP" -> {
+                        val y = (pY - step * (cH + gap)).coerceAtLeast(0.0)
+                        overridePos = Pair(pX, y)
+                    }
+                    "DOWN" -> {
+                        val y = (pY + step * (cH + gap)).coerceAtMost(REF_SCREEN_HEIGHT - cH)
+                        overridePos = Pair(pX, y)
+                    }
+                    "LEFT" -> {
+                        val x = (pX - step * (cW + gap)).coerceAtLeast(0.0)
+                        overridePos = Pair(x, pY)
+                    }
+                    "RIGHT" -> {
+                        val x = (pX + step * (cW + gap)).coerceAtMost(REF_SCREEN_WIDTH - cW)
+                        overridePos = Pair(x, pY)
+                    }
+                    else -> {
+                        overridePos = null // FREE uses child's own dynamicX/dynamicY
+                    }
                 }
                 childButtons.add(convertButton(childObj, overridePosPx = overridePos))
             }
